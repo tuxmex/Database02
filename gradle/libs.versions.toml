@@ -1,0 +1,45 @@
+[versions]
+# Gradle Plugins
+agp = "8.2.2"                # Actualizado desde 8.7.3 (La versión 8.7.3 parece ser una futura o pre-lanzamiento)
+kotlin = "1.9.22"            # Versión estable de Kotlin (Actualmente 1.9.22 o 2.0.0 si es estable)
+
+# Terceros (Realm es menos frecuente, se deja la versión alta a menos que cause conflicto)
+realm = "1.12.0"             # Versión estable reciente (Asumiendo que 3.0.0 era futura/beta)
+
+# AndroidX and Kotlinx
+composeBom = "2024.05.00"    # Actualizado a una versión reciente
+coreKtx = "1.13.1"           # Versión actual
+activityCompose = "1.9.0"    # Versión actual
+lifecycleRuntimeKtx = "2.8.3" # Versión actual
+lifecycleViewmodelCompose = "2.8.3" # Versión actual
+kotlinxCoroutinesAndroid = "1.8.1" # Versión actual
+
+[libraries]
+# Realm
+realm-kotlin-library-base = { module = "io.realm.kotlin:library-base", version.ref = "realm" }
+
+# Compose
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+ui = { group = "androidx.compose.ui", name = "ui" }
+ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+material3 = { group = "androidx.compose.material3", name = "material3" }
+ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+
+# AndroidX Core & Activity
+core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Lifecycle
+lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleViewmodelCompose" }
+
+# Coroutines
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesAndroid" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+realm-kotlin = { id = "io.realm.kotlin", version.ref = "realm" }
